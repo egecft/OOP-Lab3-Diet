@@ -13,6 +13,7 @@ import java.util.TreeMap;
 public class Food {
 	private Map<String, NutritionalElement> rawMaterials = new TreeMap<>();
 	private Map<String, NutritionalElement> products = new TreeMap<>();
+	private Map<String, Recipe> recipes = new TreeMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -83,7 +84,9 @@ public class Food {
 	 * @return the newly created Recipe object
 	 */
 	public Recipe createRecipe(String name) {
-		return null;
+		Recipe r = new Recipe(name, this);
+		recipes.put(name, r);
+		return r;
 	}
 	
 	/**
@@ -91,7 +94,7 @@ public class Food {
 	 * @return collection of recipes though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> recipes() {
-		return null;
+		return new ArrayList<>(recipes.values());
 	}
 
 	/**
@@ -100,7 +103,7 @@ public class Food {
 	 * @return  a recipe though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRecipe(String name) {
-		return null;
+		return recipes.get(name);
 	}
 
 	/**
