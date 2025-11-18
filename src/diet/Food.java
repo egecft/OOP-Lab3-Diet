@@ -1,6 +1,9 @@
 package diet;
 
+import java.util.ArrayList;
 import java.util.Collection;
+import java.util.Map;
+import java.util.TreeMap;
 
 /**
  * Facade class for the diet management.
@@ -8,6 +11,7 @@ import java.util.Collection;
  *
  */
 public class Food {
+	private Map<String, NutritionalElement> rawMaterials = new TreeMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -19,6 +23,7 @@ public class Food {
 	 * @param fat fats per 100g
 	 */
 	public void defineRawMaterial(String name, double calories, double proteins, double carbs, double fat) {
+		rawMaterials.put(name, new RawMaterial(name, calories, proteins, carbs, fat));
 	}
 
 	/**
@@ -26,7 +31,8 @@ public class Food {
 	 * @return collection of raw materials though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> rawMaterials() {
-		return null;
+		return new ArrayList<>(rawMaterials.values());
+		// returning a copy to avoid exposing and allowing modification of the internal map.
 	}
 
 	/**
@@ -35,7 +41,7 @@ public class Food {
 	 * @return  a raw material though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getRawMaterial(String name) {
-		return null;
+		return rawMaterials.get(name);
 	}
 
 	/**
