@@ -24,18 +24,22 @@ public class RawMaterial implements NutritionalElement{
     public double getCalories() {
         return calories;
     }
+    
     @Override
     public double getProteins() {
         return proteins;
     }
+
     @Override
     public double getCarbs() {
         return carbs;
     }
+
     @Override
     public double getFat() {
         return fats;
     }
+
     @Override
     public boolean per100g() {
         return true;

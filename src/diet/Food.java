@@ -12,6 +12,7 @@ import java.util.TreeMap;
  */
 public class Food {
 	private Map<String, NutritionalElement> rawMaterials = new TreeMap<>();
+	private Map<String, NutritionalElement> products = new TreeMap<>();
 
 	/**
 	 * Define a new raw material.
@@ -54,6 +55,7 @@ public class Food {
 	 * @param fat fats for a product unit
 	 */
 	public void defineProduct(String name, double calories, double proteins, double carbs, double fat) {
+		products.put(name, new Product(name, calories, proteins, carbs, fat));
 	}
 
 	/**
@@ -61,7 +63,8 @@ public class Food {
 	 * @return collection of products though the {@link NutritionalElement} interface
 	 */
 	public Collection<NutritionalElement> products() {
-		return null;
+		return new ArrayList<>(products.values());
+		// returning a copy to protect encapsulation
 	}
 
 	/**
@@ -70,7 +73,7 @@ public class Food {
 	 * @return  a product though the {@link NutritionalElement} interface
 	 */
 	public NutritionalElement getProduct(String name) {
-		return null;
+		return products.get(name);
 	}
 
 	/**
