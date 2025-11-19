@@ -1,5 +1,8 @@
 package diet;
 
+import java.util.HashMap;
+import java.util.Map;
+
 /**
  * Represents a complete menu.
  * 
@@ -7,6 +10,17 @@ package diet;
  *
  */
 public class Menu implements NutritionalElement {
+	private String name;
+	private Food food; // reference to Food to access raw materials
+
+	private Map<String, Double> recipeAmounts = new HashMap<>();  // recipe name  -> number of grams
+	private Map<String, Integer> productAmounts = new HashMap<>();  // product name  -> number of units
+	// two different maps since recipes are in grams and products are in units
+
+	public Menu(String name, Food food) {
+		this.name = name;
+		this.food = food;
+	}
 
 	/**
 	 * Adds a given serving size of a recipe.
@@ -18,7 +32,8 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
     public Menu addRecipe(String recipe, double quantity) {
-		return null;
+		recipeAmounts.put(recipe, quantity);
+		return this;
 	}
 
 	/**
@@ -30,12 +45,13 @@ public class Menu implements NutritionalElement {
 	 * @return the same Menu to allow method chaining
 	 */
     public Menu addProduct(String product) {
-		return null;
+		productAmounts.put(product, productAmounts.getOrDefault(product, 0)+1);
+		return this;
 	}
 
 	@Override
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**
@@ -43,7 +59,17 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCalories() {
-		return -1.0;
+		double totalCalories = 0.0;
+
+		for (Map.Entry<String, Double> entry: recipeAmounts.entrySet()) {
+			totalCalories += food.getRecipe(entry.getKey()).getCalories() * entry.getValue() / 100.0;
+		}
+
+		for (Map.Entry<String, Integer> entry: productAmounts.entrySet()) {
+			totalCalories += food.getProduct(entry.getKey()).getCalories() * entry.getValue();
+		}
+
+		return totalCalories;
 	}
 
 	/**
@@ -51,7 +77,17 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getProteins() {
-		return -1.0;
+		double totalProteins = 0.0;
+
+		for (Map.Entry<String, Double> entry: recipeAmounts.entrySet()) {
+			totalProteins += food.getRecipe(entry.getKey()).getProteins() * entry.getValue() / 100.0;
+		}
+
+		for (Map.Entry<String, Integer> entry: productAmounts.entrySet()) {
+			totalProteins += food.getProduct(entry.getKey()).getProteins() * entry.getValue();
+		}
+
+		return totalProteins;
 	}
 
 	/**
@@ -59,7 +95,17 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getCarbs() {
-		return -1.0;
+		double totalCarbs = 0.0;
+
+		for (Map.Entry<String, Double> entry: recipeAmounts.entrySet()) {
+			totalCarbs += food.getRecipe(entry.getKey()).getCarbs() * entry.getValue() / 100.0;
+		}
+
+		for (Map.Entry<String, Integer> entry: productAmounts.entrySet()) {
+			totalCarbs += food.getProduct(entry.getKey()).getCarbs() * entry.getValue();
+		}
+
+		return totalCarbs;
 	}
 
 	/**
@@ -67,7 +113,17 @@ public class Menu implements NutritionalElement {
 	 */
 	@Override
 	public double getFat() {
-		return -1.0;
+		double totalFats = 0.0;
+
+		for (Map.Entry<String, Double> entry: recipeAmounts.entrySet()) {
+			totalFats += food.getRecipe(entry.getKey()).getFat() * entry.getValue() / 100.0;
+		}
+
+		for (Map.Entry<String, Integer> entry: productAmounts.entrySet()) {
+			totalFats += food.getProduct(entry.getKey()).getFat() * entry.getValue();
+		}
+
+		return totalFats;
 	}
 
 	/**

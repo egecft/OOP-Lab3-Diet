@@ -14,7 +14,7 @@ import java.util.Map;
  */
 public class Recipe implements NutritionalElement {
 	private String name;
-	private Food food; // reference to Food to access raw material
+	private Food food; // reference to Food to access raw materials
 
 	private Map<String, Double> ingredients = new HashMap<>();
 	// material name -> grams

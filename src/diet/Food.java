@@ -113,6 +113,6 @@ public class Food {
 	 * @return the newly created menu
 	 */
 	public Menu createMenu(String name) {
-		return null;
+		return new Menu(name, this);
 	}
 }
