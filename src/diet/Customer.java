@@ -2,27 +2,40 @@ package diet;
 
 
 public class Customer {
+	private String firstName;
+	private String lastName;
+	private String email;
+	private String phone;
+
+	public Customer(String firstName, String lastName, String email, String phone) {
+		this.firstName = firstName;
+		this.lastName = lastName;
+		this.email = email;
+		this.phone = phone;
+	} 
 	
 	public String getLastName() {
-		return null;
+		return lastName;
 	}
 	
 	public String getFirstName() {
-		return null;
+		return firstName;
 	}
 	
 	public String getEmail() {
-		return null;
+		return email;
 	}
 	
 	public String getPhone() {
-		return null;
+		return phone;
 	}
 	
-	public void SetEmail(String email) {
+	public void setEmail(String email) {
+		this.email = email;
 	}
 	
 	public void setPhone(String phone) {
+		this.phone = phone;
 	}
 	
 	
