@@ -1,19 +1,51 @@
 package diet;
 
+import java.util.ArrayList;
+import java.util.List;
+import java.util.Map;
+import java.util.TreeMap;
+
 import diet.Order.OrderStatus;
 
 /**
  * Represents a restaurant class with given opening times and a set of menus.
  */
 public class Restaurant {
+	private String name;
+
+	private Map<String, Menu> menus = new TreeMap<>();  // store menus by name
+
+	private List<TimeInterval> hours = new ArrayList<>();  // store time intervals
 	
+	public Restaurant(String name) {
+		this.name = name;
+	}
+
+	private static class TimeInterval {
+		int start;
+		int end;
+
+		public TimeInterval(int start, int end) {
+			this.start = start;
+			this.end = end;
+		}
+	}
+
+	
+	private int toMinutes(String time) {
+		String[] parts = time.split(":");
+		int hours = Integer.parseInt(parts[0]);
+		int minutes = Integer.parseInt(parts[1]);
+		return hours * 60 + minutes;
+	}
+
 	/**
 	 * retrieves the name of the restaurant.
 	 *
 	 * @return name of the restaurant
 	 */
 	public String getName() {
-		return null;
+		return name;
 	}
 
 	/**
@@ -26,6 +58,11 @@ public class Restaurant {
 	 * @param hm sequence of opening and closing times
 	 */
 	public void setHours(String ... hm) {
+		for (int i=0; i<hm.length; i+=2) {
+			int start = toMinutes(hm[i]);
+			int end = toMinutes(hm[i+1]);
+			hours.add(new TimeInterval(start, end));
+		}
 	}
 
 	/**
@@ -35,6 +72,22 @@ public class Restaurant {
 	 * @return {@code true} is the restaurant is open at that time
 	 */
 	public boolean isOpenAt(String time){
+		int t  = toMinutes(time);
+		
+		for (TimeInterval interval: hours) {
+			if (interval.start < interval.end) {
+				// normal time interval
+				if (t >= interval.start && t < interval.end) {
+					return true;
+				}
+			} 
+			else {
+				// end time past midnight since the end time is smaller than start time
+				if (t >= interval.start || t < interval.end) {
+					return true;
+				} 
+			}
+		}
 		return false;
 	}
 
@@ -44,6 +97,7 @@ public class Restaurant {
 	 * @param menu	the menu
 	 */
 	public void addMenu(Menu menu) {
+		menus.put(menu.getName(), menu);
 	}
 
 	/**
@@ -53,7 +107,7 @@ public class Restaurant {
 	 * @return menu with the given name
 	 */
 	public Menu getMenu(String name) {
-		return null;
+		return menus.get(name);
 	}
 
 	/**
