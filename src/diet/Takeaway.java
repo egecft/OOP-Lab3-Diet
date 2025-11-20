@@ -67,7 +67,15 @@ public class Takeaway {
 	 * @return order object
 	 */
 	public Order createOrder(Customer customer, String restaurantName, String time) {
-		return null;
+		Restaurant r = restaurants.get(restaurantName);
+
+		if (r.isOpenAt(time)) {
+			return new Order(customer, r, time);
+		}
+
+		// restaurant is closed → adjust time
+		String newTime = r.nextOpeningTime(time);
+		return new Order(customer, r, newTime);
 	}
 
 	/**
