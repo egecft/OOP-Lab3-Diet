@@ -16,7 +16,7 @@ public class Restaurant {
 	private Map<String, Menu> menus = new TreeMap<>();  // store menus by name
 
 	private List<TimeInterval> hours = new ArrayList<>();  // store time intervals
-	
+
 	public Restaurant(String name) {
 		this.name = name;
 	}
@@ -118,5 +118,26 @@ public class Restaurant {
 	 */
 	public String ordersWithStatus(OrderStatus status) {
 		return null;
+	}
+
+	public String nextOpeningTime(String time) {
+		int t = toMinutes(time);
+		Integer best = null;
+
+		for (TimeInterval ti : hours) {
+			if (ti.start > t) {
+				if (best == null || ti.start < best) {
+					best = ti.start;
+				}
+			}
+		}
+		if (best == null) {
+			// choose earliest interval start
+			best = hours.get(0).start;
+		}
+
+		int h = best / 60;
+		int m = best % 60;
+		return String.format("%02d:%02d", h, m);
 	}
 }

@@ -1,5 +1,8 @@
 package diet;
 
+import java.util.Map;
+import java.util.TreeMap;
+
 /**
  * Represents and order issued by an {@link Customer} for a {@link Restaurant}.
  *
@@ -12,6 +15,20 @@ package diet;
  * </pre>
  */
 public class Order {
+	private Customer customer;         // who placed the order
+	private Restaurant restaurant;     // which restaurant will prepare
+	private String time;               // scheduled delivery time
+
+	private Map<String, Integer> menus = new TreeMap<>();
+
+	private PaymentMethod paymentMethod = PaymentMethod.CASH;
+	private OrderStatus status = OrderStatus.ORDERED;
+
+	public Order(Customer customer, Restaurant restaurant, String time) {
+		this.customer = customer;
+		this.restaurant = restaurant;
+		this.time = time;
+	}
 
 	/**
 	 * Possible order statuses
@@ -32,6 +49,7 @@ public class Order {
 	 * @param pm the payment method
 	 */
 	public void setPaymentMethod(PaymentMethod pm) {
+		this.paymentMethod = pm;
 	}
 
 	/**
@@ -39,7 +57,7 @@ public class Order {
 	 * @return the current method
 	 */
 	public PaymentMethod getPaymentMethod() {
-		return null;
+		return paymentMethod;
 	}
 
 	/**
@@ -47,6 +65,7 @@ public class Order {
 	 * @param os new status
 	 */
 	public void setStatus(OrderStatus os) {
+		this.status = os;
 	}
 
 	/**
@@ -55,7 +74,7 @@ public class Order {
 	 * @return current status
 	 */
 	public OrderStatus getStatus() {
-		return null;
+		return status;
 	}
 
 	/**
@@ -66,7 +85,26 @@ public class Order {
 	 * @return the order itself (allows method chaining)
 	 */
 	public Order addMenus(String menu, int quantity) {
-		return null;
+		menus.put(menu, menus.getOrDefault(menu, 0)+quantity);
+		return this;
+	}
+
+	@Override
+	public String toString() {
+		StringBuilder sb = new StringBuilder();
+
+		sb.append(restaurant.getName()).append(", ")
+		.append(customer.getFirstName()).append(" ")
+		.append(customer.getLastName()).append(" : (")
+		.append(time).append("):\n");
+
+		for (Map.Entry<String, Integer> entry: menus.entrySet()) {
+			sb.append("\t").append(entry.getKey())
+			.append("->").append(entry.getValue())
+			.append("\n");
+		}
+
+		return sb.toString();
 	}
 	
 }
