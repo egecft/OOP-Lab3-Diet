@@ -77,6 +77,10 @@ public class Order {
 		return status;
 	}
 
+	public Customer getCustomer() {
+    	return customer;
+	}
+
 	/**
 	 * Add a new menu to the order with a given quantity
 	 *

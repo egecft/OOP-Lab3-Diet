@@ -1,6 +1,7 @@
 package diet;
 
 import java.util.ArrayList;
+import java.util.Comparator;
 import java.util.List;
 import java.util.Map;
 import java.util.TreeMap;
@@ -13,9 +14,11 @@ import diet.Order.OrderStatus;
 public class Restaurant {
 	private String name;
 
-	private Map<String, Menu> menus = new TreeMap<>();  // store menus by name
+	private Map<String, Menu> menus = new TreeMap<>();     // store menus by name
 
 	private List<TimeInterval> hours = new ArrayList<>();  // store time intervals
+
+	private List<Order> orders = new ArrayList<>();        // store orders
 
 	public Restaurant(String name) {
 		this.name = name;
@@ -37,6 +40,10 @@ public class Restaurant {
 		int hours = Integer.parseInt(parts[0]);
 		int minutes = Integer.parseInt(parts[1]);
 		return hours * 60 + minutes;
+	}
+
+	public void addOrder(Order o) {
+		orders.add(o);
 	}
 
 	/**
@@ -117,7 +124,22 @@ public class Restaurant {
 	 * @return textual representation of orders
 	 */
 	public String ordersWithStatus(OrderStatus status) {
-		return null;
+		List<Order> filtered = new ArrayList<>();
+
+		for (Order o : orders) {
+			if (o.getStatus() == status) {
+				filtered.add(o);
+			}
+		}
+
+		filtered.sort(Comparator.comparing(o -> o.getCustomer().getFirstName() + " " + o.getCustomer().getLastName()));
+
+		StringBuilder sb = new StringBuilder();
+		for (Order o : filtered) {
+			sb.append(o.toString());
+		}
+
+		return sb.toString();
 	}
 
 	public String nextOpeningTime(String time) {
