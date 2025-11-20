@@ -68,14 +68,13 @@ public class Takeaway {
 	 */
 	public Order createOrder(Customer customer, String restaurantName, String time) {
 		Restaurant r = restaurants.get(restaurantName);
+		String deliveryTime = r.isOpenAt(time) ? time : r.nextOpeningTime(time);
 
-		if (r.isOpenAt(time)) {
-			return new Order(customer, r, time);
-		}
+		Order o = new Order(customer, r, deliveryTime);
 
-		// restaurant is closed → adjust time
-		String newTime = r.nextOpeningTime(time);
-		return new Order(customer, r, newTime);
+		r.addOrder(o);
+
+		return o;
 	}
 
 	/**
@@ -85,6 +84,14 @@ public class Takeaway {
 	 * @return the sorted collection of restaurants
 	 */
 	public Collection<Restaurant> openRestaurants(String time){
-		return null;
+		Collection<Restaurant> result = new ArrayList<>();
+
+		for (Restaurant r: restaurants.values()) {
+			if (r.isOpenAt(time)) {
+				result.add(r);
+			}
+		}
+
+		return result;
 	}
 }
