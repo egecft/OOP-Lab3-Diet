@@ -24,10 +24,17 @@ public class Order {
 	private PaymentMethod paymentMethod = PaymentMethod.CASH;
 	private OrderStatus status = OrderStatus.ORDERED;
 
+	private static String normalizeTime(String time) {
+		String[] parts = time.split(":");
+		int h = Integer.parseInt(parts[0]);
+		int m = Integer.parseInt(parts[1]);
+		return String.format("%02d:%02d", h, m);
+	}
+
 	public Order(Customer customer, Restaurant restaurant, String time) {
 		this.customer = customer;
 		this.restaurant = restaurant;
-		this.time = time;
+		this.time = normalizeTime(time);
 	}
 
 	/**
@@ -81,6 +88,10 @@ public class Order {
     	return customer;
 	}
 
+	public String getTime() {
+		return time;
+	}
+
 	/**
 	 * Add a new menu to the order with a given quantity
 	 *
@@ -89,7 +100,7 @@ public class Order {
 	 * @return the order itself (allows method chaining)
 	 */
 	public Order addMenus(String menu, int quantity) {
-		menus.put(menu, menus.getOrDefault(menu, 0)+quantity);
+		menus.put(menu, quantity);
 		return this;
 	}
 

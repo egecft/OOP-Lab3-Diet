@@ -10,7 +10,7 @@ import java.util.*;
 public class Takeaway {
 	private Map<String, Restaurant> restaurants = new TreeMap<>();
 	
-	private Map<String, Customer> customers = new TreeMap<>();
+	private List<Customer> customers = new ArrayList<>();
 
 	/**
 	 * Creates a new restaurant with a given name
@@ -44,7 +44,7 @@ public class Takeaway {
 	 */
 	public Customer registerCustomer(String firstName, String lastName, String email, String phoneNumber) {
 		Customer c = new Customer(firstName, lastName, email, phoneNumber);
-		customers.put(email, c);
+		customers.add(c);
 		return c;
 	}
 
@@ -54,7 +54,9 @@ public class Takeaway {
 	 * @return sorted collection of customers
 	 */
 	public Collection<Customer> customers(){
-		return new ArrayList<>(customers.values());
+		List<Customer> copy = new ArrayList<>(customers);
+		copy.sort(Comparator.comparing(Customer::getLastName).thenComparing(Customer::getFirstName));
+		return copy;
 	}
 
 
@@ -84,14 +86,14 @@ public class Takeaway {
 	 * @return the sorted collection of restaurants
 	 */
 	public Collection<Restaurant> openRestaurants(String time){
-		Collection<Restaurant> result = new ArrayList<>();
+		List<Restaurant> result = new ArrayList<>();
 
 		for (Restaurant r: restaurants.values()) {
 			if (r.isOpenAt(time)) {
 				result.add(r);
 			}
 		}
-
+		result.sort(Comparator.comparing(Restaurant::getName));
 		return result;
 	}
 }
